@@ -1,0 +1,23 @@
+replicas:
+  webappApi: 2
+  mysqlWrite: 1
+  mysqlRead: 2
+
+images:
+  mysql:
+    repository: webapp-mysql
+    tag: task3
+
+app:
+  image:
+    repository: webapp-api
+    tag: task3
+  readinessPath: /health
+  pdb:
+    minAvailable: 1
+
+storage:
+  pv:
+    size: 2Gi
+  pvc:
+    size: 2Gi
